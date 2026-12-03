@@ -72,7 +72,7 @@ public class OutboxRelay {
                 event.markPublished();
                 RecordMetadata meta = result.getRecordMetadata();
                 Duration duration = Duration.between(event.getCreatedAt(), Instant.now());
-                log.info("Published {} event {} for customer {} to {} [partition {}, offset {}] waited {} ms",
+                log.info("Published {} event {} for customer {} to {} [partition {}, offset {}] waited {}",
                         event.getEventType(), event.getEventId(), event.getAggregateId(),
                         meta.topic(), meta.partition(), meta.offset(), DurationFormat.humanReadableFormat(duration));
             } catch (InterruptedException e) {

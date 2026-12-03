@@ -6,8 +6,8 @@
 | `customer.registered` | customer id | 3 | `CustomerRegistered` |
 | `customer.status-changed` | customer id | 3 | `CustomerStatusChanged` |
 
-Topics are created by the platform repository. Services cannot create them. Retention is the Kafka
-default (7 days) and is not yet set explicitly. Consumers that rebuild state must not rely on old messages.
+Topics are created by the platform repository. Services cannot create them. Retention is 7 days, set per topic in the platform repository (`kafka/topics.txt`). Events older than that
+are deleted, so a topic holds only recent events. Consumers that rebuild state must not rely on old messages.
 
 ## Fields
 All fields are required.
@@ -21,6 +21,8 @@ All fields are required.
 | `occurredAt` | string | UTC instant, ISO-8601 |
 | `customerId` | UUID | Also the message key |
 | `status` | string | `ACTIVE`, `DEACTIVATED`, `SUSPENDED` or `CLOSED` |
+
+occurredAt is an ISO-8601 UTC instant with a variable number of fractional digits (up to nanoseconds). Parse it with an ISO-8601 parser, not a fixed pattern.
 
 **`CustomerStatusChanged`** has the same envelope, plus `oldStatus` and `newStatus` instead of `status`.
 
